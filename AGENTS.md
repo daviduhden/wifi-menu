@@ -126,6 +126,11 @@ part of documentation work. The repository is marked shallow even though
 reachable history goes back to the root commit; do not attempt to repair
 or rewrite it.
 
+## Security maintenance
+
+Keep the private report link in `.github/SECURITY.md` and the issue chooser
+aligned. Verify private reporting in GitHub before changing either link.
+
 ## GitHub Actions pin maintenance
 
 The only workflow is `.github/workflows/agent-knowledge-validation.yml`.
