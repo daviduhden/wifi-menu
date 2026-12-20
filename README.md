@@ -71,8 +71,9 @@ because `netstart(8)` reads the file without `read -r` before evaluating
 it. Line breaks, NUL bytes, tabs and repeated spaces are rejected because
 that read and word-splitting pipeline cannot preserve them. WPA
 passphrases must contain 8-63 bytes; a raw PSK may be written as `0x`
-followed by 64 hexadecimal digits. An empty passphrase means an open
-network.
+followed by 64 hexadecimal digits. At the prompt an empty passphrase selects
+an open network. In a saved file, omit the wpakey field for an open network.
+An empty or invalid key is rejected before the interface is changed.
 
 A selected saved file is trusted only for its first `join` line. The
 program re-renders the hostname file from the parsed SSID and passphrase,

@@ -295,18 +295,18 @@ sub read_password {
     die_tool("Could not read the passphrase: $read_error") if $read_error;
     die_tool('Could not read the passphrase') unless defined $password;
     chomp $password;
-    if ( length $password ) {
-
-        # ifconfig accepts either an 8-63 byte passphrase or a raw PSK
-        # written as 0x followed by 64 hexadecimal digits.
-        if ( $password !~ /\A0[xX][0-9a-fA-F]{64}\z/ ) {
-            die_tool(
-                'A WPA passphrase must contain between 8 and 63 characters')
-              if length($password) < 8 || length($password) > 63;
-        }
-        validate_saved_value( $password, 'A WPA passphrase' );
-    }
+    validate_wpa_key($password) if length $password;
     return $password;
+}
+
+# An open network has no key field. A present field must be valid
+# before the interface is cleared, even when loaded from disk.
+sub validate_wpa_key {
+    my ($password) = @_;
+    validate_saved_value( $password, 'A WPA passphrase' );
+    return if $password =~ /\A0[xX][0-9a-fA-F]{64}\z/;
+    die_tool('A WPA passphrase must contain between 8 and 63 bytes')
+      if length($password) < 8 || length($password) > 63;
 }
 
 sub hostname_arg {
@@ -429,7 +429,7 @@ sub parse_saved_config {
     die_tool("Invalid saved configuration: $path")
       unless defined $ssid && length $ssid && defined $password;
     validate_saved_value( $ssid,     'The saved SSID' );
-    validate_saved_value( $password, 'The saved passphrase' );
+    validate_wpa_key($password) if defined $password_field;
     return ( $ssid, $password );
 }
 
@@ -588,4 +588,5 @@ sub main {
     choose_saved_or_new();
 }
 
-main();
+main() unless caller;
+1;

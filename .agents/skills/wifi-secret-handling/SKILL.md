@@ -25,7 +25,9 @@ Use `hostname-if-safe-generation` for the encoding itself and
      `TERM`, `HUP` or `QUIT`;
    - print a newline after the hidden input.
 3. Validate the value after `chomp`:
-   - empty means an open network and produces no `wpakey`;
+   - empty interactive input means an open network and produces no
+     `wpakey`. A saved `wpakey` must pass validate_wpa_key even when
+     the field decodes to an empty string;
    - otherwise accept 8-63 bytes or a raw PSK written as `0x` plus 64
      hexadecimal digits;
    - reject CR, LF, NUL, tabs and repeated spaces because the
