@@ -119,14 +119,16 @@ value of `WIFI_DIR`. The `WIFI_DIR` Makefile variable affects only
 
 ```sh
 $ make test
+$ prove t/*.t
 $ make check-agent-knowledge
 ```
 
 `make test` runs `perl -c wifi-menu.pl` only. It is a syntax check, not a
-functional test. `make check-agent-knowledge` checks the Git change set for a
+functional test. `prove t/*.t` checks saved profiles and scan parsing with
+synthetic inputs, without changing an interface. `make check-agent-knowledge` checks the Git change set for a
 substantive update to agent or skill instructions, validates instruction
-structure and skill frontmatter, and checks local Markdown links. Pull
-requests run this check in GitHub Actions. The checker enforces structural
+structure and skill frontmatter, and checks local Markdown links. The manual
+GitHub Actions workflow runs this check. The checker enforces structural
 conditions; reviewers must still confirm that the instruction update is
 relevant and accurate. `make help` lists the targets, and `make -n install`
 or `make -n purge` shows what a target would do without running it.

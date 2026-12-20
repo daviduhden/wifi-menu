@@ -202,6 +202,12 @@ sub scan_networks {
     my ( $ok, $output ) = capture( $IFCONFIG, $INT, 'scan' );
     die_tool("Failed to scan for Wi-Fi networks on $INT") unless $ok;
 
+    return parse_scan_output($output);
+}
+
+# Keep the byte-level parser independent of interface discovery and commands.
+sub parse_scan_output {
+    my ($output) = @_;
     my %seen;
     my @networks;
     for my $line ( split /\n/, $output ) {
@@ -221,7 +227,8 @@ sub scan_networks {
         # A bare SSID that itself starts and ends with a quote must stay
         # intact.  Hex strings are passed back to ifconfig unchanged.
         my $ssid = $printed;
-        if ( $ssid =~ /\A"(.*)"\z/s && $ssid =~ /\s/ ) {
+        # Only the last successful pattern supplies $1.
+        if ( $ssid =~ /\s/ && $ssid =~ /\A"(.*)"\z/s ) {
             $ssid = $1;
         }
         next if $seen{$ssid}++;

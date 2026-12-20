@@ -4,8 +4,8 @@
 
 `wifi-menu` is an OpenBSD-only, root-run, interactive client-mode Wi-Fi
 configurator. It is a single Perl script (`wifi-menu.pl`) installed by a
-small Makefile. There is no CPAN dependency, functional test suite or
-linter configuration. GitHub Actions runs the agent/skills maintenance
+small Makefile. The offline parser cases in t/ use core Perl modules. There is no
+external CPAN dependency or linter configuration. GitHub Actions runs the agent/skills maintenance
 check on manual dispatch. The license is ISC; see `LICENSE`.
 
 The program never configures a Host AP, forwarding, a DHCP service, a
@@ -83,6 +83,7 @@ here.
 
 ```sh
 make test                 # perl -c wifi-menu.pl; syntax only
+prove t/*.t               # offline parser cases, no interface changes
 make check-agent-knowledge     # enforce instruction maintenance and structure
 make help                 # list targets
 make -n install           # dry run

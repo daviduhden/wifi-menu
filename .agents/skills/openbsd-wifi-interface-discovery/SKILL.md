@@ -58,6 +58,11 @@ to `hostname-if-safe-generation` and `wifi-secret-handling`.
 
 ## Validations
 
+- Keep the capture of the unquoted name last. A later successful regular
+  expression replaces the match context, including numbered captures.
+  Review `t/scan.t` for byte and display expectations before changing
+  `parse_scan_output`. The fixture never invokes an interface command.
+
 - Static: `make test` is only `perl -c wifi-menu.pl`; it does not validate
   scan parsing. Also run `git diff --check`.
 - Static review: compare the regex against the documented `ifconfig`
